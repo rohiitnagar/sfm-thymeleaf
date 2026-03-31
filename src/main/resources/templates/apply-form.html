@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Now - Sanwariya Finance</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<!-- APPLY FORM -->
+<section class="section light">
+
+    <div class="container">
+        <h2 class="text-center mb-4">Apply for Loan / Services</h2>
+
+        <form class="row g-3" 
+		th:action="@{/apply}"
+		     method="post">
+
+            <!-- NAME -->
+            <div class="col-md-6">
+                <label class="form-label">Full Name *</label>
+                <input type="text" name="fullName" class="form-control" required>
+            </div>
+
+            <!-- PHONE -->
+            <div class="col-md-6">
+                <label class="form-label">Mobile Number *</label>
+                <input type="tel" name="phone" class="form-control" required>
+            </div>
+
+            <!-- CITY -->
+            <div class="col-md-6">
+                <label class="form-label">City *</label>
+                <input type="text" name="city" class="form-control" required>
+            </div>
+
+            <!-- SERVICE TYPE -->
+            <div class="col-md-6">
+                <label class="form-label">What do you need? *</label>
+                <select name="serviceType" class="form-select" required>
+                    <option value="">Select Option</option>
+                    <option>Loan</option>
+                    <option>Buy Vehicle</option>
+                    <option>Sell Vehicle</option>
+                </select>
+            </div>
+
+            <!-- MESSAGE -->
+            <div class="col-12">
+                <label class="form-label">Additional Details</label>
+                <textarea name="message" class="form-control" rows="3" placeholder="Enter your details"></textarea>
+            </div>
+
+           
+
+            <!-- SUBMIT -->
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-warning w-100">
+                    Submit Application
+                </button>
+				<!-- QUICK CONTACT OPTIONS -->
+				           <div class="col-12 mt-3">
+				               <h5>Don't want to wait?</h5>
+
+				               <a href="tel:+919752782166" class="btn btn-outline-primary me-2">
+				                   <i class="bi bi-telephone-fill"></i> Call Us: 9752782166
+				               </a>
+
+				               <a href="https://wa.me/919752782166?text=I%20want%20loan%20details"
+				                  target="_blank"
+				                  class="btn btn-success">
+				                   <i class="bi bi-whatsapp"></i> WhatsApp Us
+				               </a>
+				           </div>
+            </div>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/919752782166"
+   class="whatsapp-float"
+   target="_blank">
+   <i class="bi bi-whatsapp"></i>
+</a>
+
+</body>
+</html>

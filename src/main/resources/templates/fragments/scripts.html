@@ -1,0 +1,14 @@
+<div th:fragment="scripts">
+  <script>
+    function calculateEMI() {
+      let P = document.getElementById('amount').value;
+      let r = document.getElementById('rate').value / 1200;
+      let n = document.getElementById('months').value;
+
+      let emi = (P * r * Math.pow(1 + r, n)) /
+                (Math.pow(1 + r, n) - 1);
+
+      document.getElementById('result').innerText = "Monthly EMI: ₹" + Math.round(emi);
+    }
+  </script>
+</div>

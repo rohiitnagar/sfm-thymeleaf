@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanwariya Finance & Motors</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+        <h2>Instant Loans for Your Needs</h2>
+        <p>Apply in minutes, get approved instantly, and enjoy flexible repayment.</p>
+
+        <div class="buttons">
+            <a href="/apply" class="btn-primary">Apply Now</a>
+            <a href="#calculator" class="btn-outline">Check Eligibility</a>
+        </div>
+    </div>
+
+    <div class="hero-img">
+        <img th:src="@{/images/loan.png}" alt="loan" class="logo">
+    </div>
+</section>
+
+<section class="hero">
+
+	<div class="hero-img">
+	   <img th:src="@{/images/vehicle.png}" alt="loan" class="logo">
+	</div>
+    <div class="hero-text">
+        <h2>Buy/ Sell Used Vehicles</h2>
+        <p> We have the premium used vehicles, tractors, cars!!</p>
+
+        <div class="buttons">
+            <a href="/apply" class="btn-primary">Contact Now</a>
+        </div>
+    </div>
+
+</section>
+<!-- PRODUCTS -->
+<section id="products" class="section light">
+    <h3>Our Products</h3>
+
+    <div class="card-grid">
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-house-door-fill text-warning"></i> Home Loan</h4>
+                <p>Affordable home financing with easy approvals.</p>
+            </div>
+        </a>
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-car-front-fill text-primary"></i> Car Loan</h4>
+                <p>Drive your dream car with flexible EMI options.</p>
+            </div>
+        </a>
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-truck text-success"></i> Tractor Loan</h4>
+                <p>Special loans for farmers and agriculture needs.</p>
+            </div>
+        </a>
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-gear-fill text-danger"></i> JCB Finance</h4>
+                <p>Heavy equipment financing made simple.</p>
+            </div>
+        </a>
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-tools text-warning"></i> Harvester Finance</h4>
+                <p>Support for modern farming machinery.</p>
+            </div>
+        </a>
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-arrow-left-right text-primary"></i> Used Tractor Buy/Sell</h4>
+                <p>Buy or sell used tractors easily with us.</p>
+            </div>
+        </a>
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-car-front text-success"></i> Used Car Buy/Sell</h4>
+                <p>Best deals on verified used vehicles.</p>
+            </div>
+        </a>
+
+        <a th:href="@{/apply}" class="text-decoration-none">
+            <div class="card">
+                <h4><i class="bi bi-plus-circle-fill text-danger"></i> And More...</h4>
+                <p>Explore multiple financial solutions tailored for you.</p>
+            </div>
+        </a>
+
+    </div>
+</section>
+<!-- EMI -->
+<section id="calculator" class="section">
+    <h3>EMI Calculator</h3>
+
+    <div class="calculator">
+        <input id="amount" type="number" placeholder="Loan Amount">
+        <input id="rate" type="number" placeholder="Interest Rate (%)">
+        <input id="months" type="number" placeholder="Tenure (months)">
+
+        <button onclick="calculateEMI()" class="btn-primary">Calculate EMI</button>
+
+        <p id="result"></p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section light">
+
+    <h3>About Sanwariya Finance & Motors</h3>
+
+    <p class="center">
+        At <strong>Sanwariya Finance & Motors</strong>, we are committed to providing 
+        fast, transparent, and reliable financial solutions for individuals, farmers, 
+        and businesses. Our goal is to make loans simple, accessible, and hassle-free.
+    </p>
+
+    <p class="center">
+        From <strong>home loans</strong> and <strong>vehicle financing</strong> to 
+        <strong>tractor and heavy equipment loans</strong>, we offer a wide range of 
+        services tailored to your needs.
+    </p>
+
+    <p class="center">
+        With quick approvals, minimal documentation, and customer-first service, 
+        we help you achieve your financial goals with confidence.
+    </p>
+
+    <!-- HIGHLIGHTS -->
+    <div class="mt-4">
+
+        <p>
+            <i class="bi bi-check-circle-fill text-success"></i>
+            Fast Loan Approvals
+        </p>
+
+        <p>
+            <i class="bi bi-check-circle-fill text-success"></i>
+            Minimal Documentation
+        </p>
+
+        <p>
+            <i class="bi bi-check-circle-fill text-success"></i>
+            Trusted by Hundreds of Customers
+        </p>
+
+        <p>
+            <i class="bi bi-check-circle-fill text-success"></i>
+            Finance + Vehicle Buy/Sell Solutions
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+
+</main>
+
+<!-- FOOTER -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+<!-- SCRIPTS -->
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+<a href="https://wa.me/919752782166" 
+   class="whatsapp-float" 
+   target="_blank">
+   <i class="bi bi-whatsapp"></i>
+</a>
+</body>
+</html>
